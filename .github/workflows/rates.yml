@@ -1,0 +1,36 @@
+# The rates panel's own data: the Treasury curve (data/curve.json) and FedWatch (data/fedwatch.json).
+# The MRI app's copies stopped on 2026-12-01 (the Treasury's CSV answers 404; FedWatch found no month to start from
+# in December). The app reads whichever of the two is newer, so the MRI app's take over again once they run.
+name: rates
+on:
+  schedule:
+    - cron: "23 * * * 1-5"
+    - cron: "23 0-3 * * 6"
+  push:
+    branches: [main]
+    paths: [scripts/update_curve.py, scripts/update_fedwatch.py, .github/workflows/rates.yml]
+  workflow_dispatch:
+concurrency: rates
+permissions:
+  contents: write
+jobs:
+  rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: |
+          rc=0
+          timeout 300 python scripts/update_curve.py || { echo "update_curve failed"; rc=1; }
+          timeout 180 python scripts/update_fedwatch.py || { echo "update_fedwatch failed"; rc=1; }
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          for f in data/curve.json data/fedwatch.json; do [ -f $f ] && git add $f; done
+          if ! git diff --cached --quiet; then
+            git commit -q -m "data: rates"
+            for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
+          fi
+          exit $rc

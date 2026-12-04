@@ -2490,7 +2490,10 @@ function renderKokoro(){
 async function loadMarkets(){
   await Promise.all([
     fetch(`../mri-app/data/markets.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>MK=j).catch(()=>MK=null),
-    fetch(`../mri-app/data/curve.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>CV=j).catch(()=>CV=null),
+    // the curve: the MRI app's data/curve.json or this app's (scripts/update_curve.py: FRED, and CNBC for the latest
+    // session until FRED posts it), whichever is newer
+    Promise.all([`../mri-app/data/curve.json`,`data/curve.json`].map(u=>fetch(`${u}?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)))
+      .then(([a,b])=>{CV=[a,b].filter(j=>j&&j.date&&j.now).sort((x,y)=>y.date.localeCompare(x.date))[0]||null}),
     // OAS: the MRI app's data/oas.json (read from FRED every hour by its data job) or this app's, whichever is newer
     Promise.all([`../mri-app/data/oas.json`,`data/oas.json`].map(u=>fetch(`${u}?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)))
       .then(([a,b])=>{OASD=[a,b].filter(j=>j&&j.date).sort((x,y)=>y.date.localeCompare(x.date))[0]||null}),
@@ -2501,7 +2504,9 @@ async function loadMarkets(){
     fetch(`../mri-app/data/liquidity.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>LQ=j).catch(()=>LQ=null),
     fetch(`../mri-app/data/mmf.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>MMF=j).catch(()=>MMF=null),
     fetch(`../mri-app/data/macro.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>MAC=j).catch(()=>MAC=null),
-    fetch(`../mri-app/data/fedwatch.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>FW=j).catch(()=>FW=null),
+    // FedWatch: the MRI app's data/fedwatch.json or this app's (scripts/update_fedwatch.py), whichever is newer
+    Promise.all([`../mri-app/data/fedwatch.json`,`data/fedwatch.json`].map(u=>fetch(`${u}?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)))
+      .then(([a,b])=>{FW=[a,b].filter(j=>j&&j.meetings).sort((x,y)=>String(y.asof||"").localeCompare(String(x.asof||"")))[0]||null}),
     fetch(`../mri-app/data/spx_breadth.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>BRD=j).catch(()=>BRD=null)]);
   applyPre();
   renderFedw();renderNums();renderRates();renderCanary();renderCmdty();renderSun();renderLiq();renderGDP();renderInfl();renderJobs();renderEye();renderAnom();drawNdx();
