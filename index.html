@@ -1353,7 +1353,7 @@ function anomRows(n){
   if([3,6,9,12].includes(m)){let f=Math.floor(n/100)*100+1;while(dOf(f).getUTCDay()!==5)f=addD(f,1);f=addD(f,14);if(!isTD(f))f=prevTD(f);
     if(f===n)add("x","SQの日は荒れる","初めから無かった","その日の振れは全営業日の0.81から0.83倍。むしろ静かだった。");}
   // FOMC: the day before and the day of the decision
-  try{const D=(FW&&FW.meetings||[]).map(x=>+x.date.replace(/-/g,""));if(D.some(x=>x===n||prevTD(x)===n))
+  try{const D=(FW&&FW.meetings||[]).map(x=>x.date).concat(FW&&FW._past||[]).map(x=>+x.replace(/-/g,""));if(D.some(x=>x===n||prevTD(x)===n))
     add("x","FOMCの発表前は上がる","公表されて消えた","1994〜2011年は発表前の2日で+0.51%。論文が出た翌年の2016年からは+0.14%で、ふだんの2日と変わらない。")}catch(e){}
   // the moon: within 7 days of a new moon, or of a full moon
   const near=(L)=>Math.min(...L.map(x=>Math.abs((dOf(x)-dOf(n))/864e5)));
@@ -2082,6 +2082,28 @@ function renderEye(){
 }
 // FedWatch: what fed funds futures price for each FOMC meeting, worked out by CME's method (MRI app, data/fedwatch.json)
 let FW=null;
+// After a decision (14:00 ET on the meeting day) the data can lag: the target range comes from the New York Fed's
+// EFFR, which reflects a new range only from the next morning, and the decided meeting may still lead the list.
+// Then the decided meeting is dropped, the target moves by the 25bp steps it priced, and the later meetings are
+// counted from the new range (their implied rates after each meeting stay as they are).
+function fwSettle(F){
+  if(!F||!F.meetings||!F.meetings.length||!F.target)return F;
+  const now=Date.now(),dec=s=>Date.parse(`${s}T14:00:00${isDstUS(s)?"-04:00":"-05:00"}`);
+  const past=F.meetings.filter(m=>dec(m.date)<=now);
+  if(!past.length)return F;
+  const G=JSON.parse(JSON.stringify(F)),last=past[past.length-1];
+  G._past=past.map(m=>m.date);G.meetings=G.meetings.filter(m=>dec(m.date)>now);
+  if(!F.effrDate||F.effrDate<=last.date){
+    const k=last.moves,st=Math.round(k);
+    G.target=[F.target[0]+.25*st,F.target[1]+.25*st];G.now=last.after;G._adj=true;
+    G.meetings.forEach(m=>{const kk=m.moves-k,f=Math.floor(kk),fr=kk-f,p={};
+      for(const [s,pr] of [[f,1-fr],[f+1,fr]])if(pr>.0005){const a=G.target[0]+.25*s;p[`${a.toFixed(2)}-${(a+.25).toFixed(2)}`]=Math.round(pr*1000)/10}
+      m.moves=Math.round(kk*1000)/1000;m.probs=p;});
+  }
+  return G.meetings.length?G:F;
+}
+// US daylight saving time (second Sunday of March to first Sunday of November) for a YYYY-MM-DD
+function isDstUS(s){const y=+s.slice(0,4),d=Date.UTC(y,+s.slice(5,7)-1,+s.slice(8)),sun=(m,n)=>{const f=new Date(Date.UTC(y,m,1)).getUTCDay();return Date.UTC(y,m,1+((7-f)%7)+7*(n-1))};return d>=sun(2,2)&&d<sun(10,1)}
 function renderFedw(){
   const el=$("fedw");
   if(!FW||!FW.meetings||!FW.meetings.length){el.hidden=true;return}
@@ -2097,7 +2119,7 @@ function renderFedw(){
   const asof=String(FW.asof||"").match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);
   el.hidden=false;
   el.innerHTML=`<div class="ph"><h2>FedWatch</h2><span class="asof">${asof?tx(`${+asof[2]}/${+asof[3]} ${asof[4]}:${asof[5]}（米東部）`,`${MON[+asof[2]-1]} ${+asof[3]} ${asof[4]}:${asof[5]} ET`):""}</span></div>${headHTML("fedwHead",[h1,h2])}${note("fedw",autoFedw())}
-    <div class="rstate"><span class="sp">${tx("政策金利","Target")}<b>${lo.toFixed(2)}〜${hi.toFixed(2)}%</b></span><span class="sp">EFFR<b>${FW.effr.toFixed(2)}%</b></span></div>
+    <div class="rstate"><span class="sp">${tx("政策金利","Target")}<b>${lo.toFixed(2)}〜${hi.toFixed(2)}%</b></span>${FW._adj?"":`<span class="sp">EFFR<b>${FW.effr.toFixed(2)}%</b></span>`}</div>
     <div class="rcap"><span>${tx("織り込まれた政策金利の道筋","The rate path priced")}</span></div>${chart}${y2mBlock(W)}
     <div class="lsrc">${tx("CME FedWatch と同じ方法で、FF金利先物の価格から計算。価格は遅れて届くため、CME の表示と少しずれることがある","Worked out from fed funds futures by CME FedWatch's method. Prices arrive delayed, so it can differ slightly from CME's own")}</div>`+xpl("FedWatch とは",[["仕組み", "FF金利先物は、ある月の平均の政策金利（実効FF金利）に賭ける先物だ。その価格から、各 FOMC 会合のあとに政策金利がどの幅にあるかの確率を逆算する。CME FedWatch と同じ方法だ。"], ["確率の読み方", "確率は予想の多数決ではなく、お金を賭けた価格だ。次の会合の確率は、その会合で動く見方がどれだけ固まったかを示す。70%を超えると、市場はほぼ決まったものとして動く。"], ["織り込み回数", "今の政策金利から、ある時点までに何回分（25bp換算）動くと市場が見ているかだ。+1.0なら利上げ1回分、−2.0なら利下げ2回分になる。会合ごとの確率を重みにした期待値なので、1.5回のような半端な数になる。"], ["道筋のチャート", "会合ごとに、確率で重みをつけた政策金利の期待値を並べたものだ。点線は今の政策金利の中央。線が右上がりなら利上げ、右下がりなら利下げを織り込んでいる。"], ["ずれと動き", "先物の価格は遅れて届くので、CME の表示と少しずれることがある。要人の発言や指標ひとつで、一日に大きく動く。"], ["2年債と株の天井・底", "過熱した景気への利上げ（2018年、2022〜23年）では、株の天井は2年債が上がり始めたころに、株の底は2年債の天井、つまり織り込まれた利上げが後退し始めた時に来た。市場が最後の利上げを読んだ時だ。逆イールドはその間の通過点にすぎない。ただし資金繰りでどこかが壊れた回（2000年、2007年）は、底はもっと先に来た。"]]);
 }
@@ -2510,7 +2532,7 @@ async function loadMarkets(){
     fetch(`../mri-app/data/macro.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>MAC=j).catch(()=>MAC=null),
     // FedWatch: the MRI app's data/fedwatch.json or this app's (scripts/update_fedwatch.py), whichever is newer
     Promise.all([`../mri-app/data/fedwatch.json`,`data/fedwatch.json`].map(u=>fetch(`${u}?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)))
-      .then(([a,b])=>{FW=[a,b].filter(j=>j&&j.meetings).sort((x,y)=>String(y.asof||"").localeCompare(String(x.asof||"")))[0]||null}),
+      .then(([a,b])=>{FW=fwSettle([a,b].filter(j=>j&&j.meetings).sort((x,y)=>String(y.asof||"").localeCompare(String(x.asof||"")))[0]||null)}),
     fetch(`../mri-app/data/spx_breadth.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>BRD=j).catch(()=>BRD=null)]);
   applyPre();
   renderFedw();renderNums();renderRates();renderCanary();renderCmdty();renderSun();renderLiq();renderGDP();renderInfl();renderJobs();renderEye();renderAnom();drawNdx();
@@ -2524,7 +2546,7 @@ async function loadTemp(){
 // with the pre-open MRI, markets.json, indices.json, fedwatch.json), so its numbers stay with its text all night
 function applyPre(){
   const P=STORY&&STORY.preAt&&STORY.pre;if(!P)return;
-  if(P.futures&&P.futures.items)FUT=P.futures;if(P.markets&&P.markets.items)MK=P.markets;if(P.indices&&P.indices.indices)IDX=P.indices;if(P.fedwatch&&P.fedwatch.meetings)FW=P.fedwatch;
+  if(P.futures&&P.futures.items)FUT=P.futures;if(P.markets&&P.markets.items)MK=P.markets;if(P.indices&&P.indices.indices)IDX=P.indices;if(P.fedwatch&&P.fedwatch.meetings)FW=fwSettle(P.fedwatch);
 }
 async function loadPaper(){
   await Promise.all([
