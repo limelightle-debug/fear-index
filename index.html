@@ -1521,7 +1521,11 @@ function curveChart(c,W){
     t[0]=m[0];t[n-1]=m[n-2];for(let i=1;i<n-1;i++)t[i]=m[i-1]*m[i]<=0?0:3*(dx[i-1]+dx[i])/((2*dx[i]+dx[i-1])/m[i-1]+(dx[i]+2*dx[i-1])/m[i]);
     let d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;for(let i=0;i<n-1;i++){const h=dx[i]/3;d+=`C${(P[i][0]+h).toFixed(1)},${(P[i][1]+t[i]*h).toFixed(1)} ${(P[i+1][0]-h).toFixed(1)},${(P[i+1][1]-t[i+1]*h).toFixed(1)} ${P[i+1][0].toFixed(1)},${P[i+1][1].toFixed(1)}`}return d};
   const pn=P(c.now),last=pn[pn.length-1],ticks=[];for(let v=lo;v<=hi+1e-9;v+=.5)ticks.push(v);
-  const end=(q,col)=>{const p=P(q).slice(-1)[0];return`<text x="${p[0]+6}" y="${p[1]+3.5}" style="fill:${col};font-weight:700">${q.y["30Y"].toFixed(2)}</text>`};
+  // the 30Y labels, pushed apart when the yields are close so the numbers never overlap
+  const ends=(()=>{const L=[[c.now,RC.now],[c.m3,RC.m3],[c.m6,RC.m6]].filter(([q])=>q&&q.y["30Y"]!=null).map(([q,col])=>{const p=P(q).slice(-1)[0];return{x:p[0]+6,y:p[1]+3.5,col,v:q.y["30Y"]}}).sort((a,b)=>a.y-b.y);
+    const G=12;for(let i=1;i<L.length;i++)if(L[i].y-L[i-1].y<G)L[i].y=L[i-1].y+G;
+    const over=L.length?L[L.length-1].y-(MT+PH+3.5):0;if(over>0)L.forEach(l=>l.y-=over);
+    return L.map(l=>`<text x="${l.x}" y="${l.y.toFixed(1)}" style="fill:${l.col};font-weight:700">${l.v.toFixed(2)}</text>`).join("")})();
   return `<svg viewBox="0 0 ${W} ${H}" height="${H}"><defs>
       <linearGradient id="cvf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee6ff" stop-opacity=".28"/><stop offset="1" stop-color="#2ee6ff" stop-opacity="0"/></linearGradient>
       <filter id="glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -1532,7 +1536,7 @@ function curveChart(c,W){
     <path d="${path(P(c.m3))}" fill="none" stroke="${RC.m3}" stroke-width="1.5" stroke-opacity=".85"/>
     <path d="${path(pn)}" fill="none" stroke="${RC.now}" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
     <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="${RC.now}"/>
-    ${end(c.now,RC.now)}${end(c.m3,RC.m3)}${end(c.m6,RC.m6)}</svg>`;
+    ${ends}</svg>`;
 }
 // the period of the rates history charts (spread, real yield, OAS): one switch for all three, kept per viewer
 const RP=[["1Y","1年",1],["3Y","3年",3],["5Y","5年",5]];  // label shown: 1年 / 1Y
