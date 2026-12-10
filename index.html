@@ -2408,7 +2408,7 @@ function liqCharts(){
   if(F&&F.hist&&F.hist.length>4){const P=rCut(F.hist,"fa");
     h+=`<div class="rcap"><span>${tx("FRB総資産（兆ドル）","Fed total assets ($T)")}</span>${rpSeg("fa")}</div>`+tsChart([{c:"#2ee6ff",p:P.map(q=>[dms(q[0]),q[1]/1e6]),w:1.8}],W,{H:210,dec:2})}
   h+=`<div class="lthm"><b>${tx("銀行の外のお金","Money outside the banks")}</b><span>${tx("家計や企業の手元のお金（M2）と、その待機資金が集まる MMF","The money households and firms hold (M2), and money market funds, where idle cash waits")}</span></div><!--lq:m2-->`;
-  if(M&&M.hist){const yy=yoyOf(M.hist);h+=M.hist.length>=12?`<div class="rcap"><span>${tx("M2 総額と前年比","M2, level and change on a year")}</span></div>`
+  if(M&&M.hist){const k0=M.hist[0][0],pre=((MO&&MO.fedlong&&MO.fedlong.m2)||[]).filter(q=>q[0]<k0),yy=yoyOf(pre.concat(M.hist)).filter(q=>q[0]>=k0);/* earlier months from FRED M2SL (money.json) so every month in the chart has a year-on-year bar */h+=M.hist.length>=12?`<div class="rcap"><span>${tx("M2 総額と前年比","M2, level and change on a year")}</span></div>`
     +legend([[tx("総額（兆ドル・左）","Level ($tn, left)"),"#b59cff"],[tx("前年比（%・右）","Year on year (%, right)"),"#5fd08e"]])+m2Chart(M.hist,yy,W):""}
   if(MMF&&MMF.hist&&MMF.hist.length>12){const P=rCut(MMF.hist,"mm"),L=MMF.hist[MMF.hist.length-1];
     h+=`<div class="rcap"><span>${tx(`MMF の総資産と前月差（${+L[0].slice(5,7)}月末まで）`,`Money market funds, total and monthly change (to ${L[0]})`)}</span>${rpSeg("mm")}</div>`
