@@ -94,7 +94,7 @@ def chart(s, out):
         a.annotate(f"{ys[-1]:.2f}（{xs[-1]:%m/%d}）\n高値から{g['from_hi']*100:+.0f}%", (xs[-1], ys[-1]),
                    xytext=(8, 0), textcoords="offset points", va="center", fontsize=9, color=TXT)
         a.set_title(title, loc="left", fontsize=11, color=TXT)
-        a.yaxis.set_major_locator(plt.MaxNLocator(integer=True))
+        a.yaxis.set_major_locator(plt.MaxNLocator(integer=True, steps=[1, 2, 5, 10]))
 
     single(ax[0], "nand_512gb_tlc_wafer_spot", "NAND：512Gb TLCウエハーのスポット価格（ドル）")
     single(ax[1], "ddr4_8gb_1gx8_3200_spot", "DRAM：DDR4 主力品（1Gx8 3200MT/s）のスポット価格（ドル）")
