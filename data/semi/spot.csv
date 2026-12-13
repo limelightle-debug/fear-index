@@ -71,6 +71,7 @@ date,series,value,source
 2026-11-16,gpu_b200_usd_hr,8.19,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-11-23,gpu_b200_usd_hr,8.5,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-11-30,gpu_b200_usd_hr,8.39,Compute Terminal (GetDeploying) weekly median of advertised prices
+2026-12-07,gpu_b200_usd_hr,8.5,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-01-05,gpu_h100_usd_hr,2.99,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-01-12,gpu_h100_usd_hr,2.99,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-01-19,gpu_h100_usd_hr,2.99,Compute Terminal (GetDeploying) weekly median of advertised prices
@@ -119,6 +120,7 @@ date,series,value,source
 2026-11-16,gpu_h100_usd_hr,3.97,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-11-23,gpu_h100_usd_hr,3.95,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-11-30,gpu_h100_usd_hr,3.8,Compute Terminal (GetDeploying) weekly median of advertised prices
+2026-12-07,gpu_h100_usd_hr,3.72,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-01-05,gpu_h200_usd_hr,3.5,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-01-12,gpu_h200_usd_hr,3.5,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-01-19,gpu_h200_usd_hr,3.5,Compute Terminal (GetDeploying) weekly median of advertised prices
@@ -167,6 +169,7 @@ date,series,value,source
 2026-11-16,gpu_h200_usd_hr,4.9,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-11-23,gpu_h200_usd_hr,4.88,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-11-30,gpu_h200_usd_hr,4.65,Compute Terminal (GetDeploying) weekly median of advertised prices
+2026-12-07,gpu_h200_usd_hr,4.59,Compute Terminal (GetDeploying) weekly median of advertised prices
 2026-01-14,nand_512gb_tlc_wafer_spot,15.052,TrendForce Memory Spot Price Update (this week average)
 2026-02-04,nand_512gb_tlc_wafer_spot,17.724,TrendForce Memory Spot Price Update (this week average)
 2026-03-02,nand_512gb_tlc_wafer_spot,20.586,TrendForce Memory Spot Price Update (this week average)

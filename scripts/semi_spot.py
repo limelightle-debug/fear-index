@@ -87,13 +87,14 @@ def chart(s, out):
         a.plot(xs, ys, color=C[0], lw=2, marker="o", ms=4)
         g = signal(pts)
         i = ys.index(g["hi"])
-        a.annotate(f"高値 {g['hi']:.2f}（{g['hi_d']:%-m/%-d}）", (xs[i], ys[i]), xytext=(0, 8),
+        a.annotate(f"高値 {g['hi']:.2f}（{g['hi_d']:%m/%d}）", (xs[i], ys[i]), xytext=(0, 8),
                    textcoords="offset points", ha="center", fontsize=9, color=TXT)
         lo, hi = min(ys), max(ys)
         a.set_ylim(lo - (hi - lo) * .12, hi + (hi - lo) * .18)
-        a.annotate(f"{ys[-1]:.2f}（{xs[-1]:%-m/%-d}）\n高値から{g['from_hi']*100:+.0f}%", (xs[-1], ys[-1]),
+        a.annotate(f"{ys[-1]:.2f}（{xs[-1]:%m/%d}）\n高値から{g['from_hi']*100:+.0f}%", (xs[-1], ys[-1]),
                    xytext=(8, 0), textcoords="offset points", va="center", fontsize=9, color=TXT)
         a.set_title(title, loc="left", fontsize=11, color=TXT)
+        a.yaxis.set_major_locator(plt.MaxNLocator(integer=True))
 
     single(ax[0], "nand_512gb_tlc_wafer_spot", "NAND：512Gb TLCウエハーのスポット価格（ドル）")
     single(ax[1], "ddr4_8gb_1gx8_3200_spot", "DRAM：DDR4 主力品（1Gx8 3200MT/s）のスポット価格（ドル）")
@@ -123,12 +124,12 @@ def chart(s, out):
             a.spines[sp].set_color("#bbb")
         a.tick_params(colors=SUB, labelsize=9)
     ax[2].set_xticks(months)
-    ax[2].xaxis.set_major_formatter(md.DateFormatter("%y/%-m"))
+    ax[2].xaxis.set_major_formatter(md.DateFormatter("%-m月"))
     pad = (last - start) * 0.08
     ax[2].set_xlim(start, last + pad)
     fig.suptitle(f"半導体の値段：{start:%Y年%-m月}から", x=.06, ha="left", fontsize=14, color=TXT,
                  fontweight="bold", y=.965)
-    fig.text(.06, .03, "出所：TrendForce（各週のスポット価格の報告の「今週」の値。取得できた週のみ点で表示）\n"
+    fig.text(.06, .03, "出所：TrendForce（各週のスポット価格の報告の「今週」の値。取得できた週のみ点で表示。11月のNANDの日付は報告週に合わせた）\n"
              "Compute Terminal（GetDeploying、提示価格の週次中央値。取引価格ではない）", fontsize=7.5, color=SUB)
     fig.savefig(out, dpi=200, bbox_inches="tight", facecolor="white")
 
