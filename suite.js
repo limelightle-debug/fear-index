@@ -20,7 +20,7 @@
     ["apps","books"].forEach(k=>{const b=document.createElement("button");b.type="button";b.dataset.suite=k;b.setAttribute("aria-pressed","false");tabs.appendChild(b)});
     // on a language switch the open frames load again in the new language
     const label=()=>{tabs.querySelectorAll("[data-suite]").forEach(b=>b.textContent=L[b.dataset.suite][en()?1:0]);
-      Object.entries(frames).forEach(([k,f])=>{const u=BASE+"?embed="+k+"&lang="+(en()?"en":"ja");if(f.src!==u)f.src=u})};
+      Object.entries(frames).forEach(([k,f])=>{const u=BASE+"?embed="+k+"&lang="+(en()?"en":"ja");if(!f.src.startsWith(u+"&t=")&&f.src!==u)f.src=u+"&t="+Date.now()})};
     new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
     const box=document.createElement("div");box.className="suite-box";box.hidden=true;
     const at=document.querySelector(o.after||"#app");(at&&at.parentNode?at:tabs).parentNode.insertBefore(box,(at&&at.parentNode?at:tabs).nextSibling);
@@ -31,7 +31,7 @@
       document.documentElement.classList.add("suite-on");box.hidden=false;
       Object.entries(frames).forEach(([n,f])=>f.hidden=n!==k);
       if(!frames[k]){const f=document.createElement("iframe");f.className="suite-frame";f.title=k==="apps"?"アプリ":"書籍";
-        f.src=BASE+"?embed="+k+"&lang="+(en()?"en":"ja");f.addEventListener("load",()=>{fit(f);try{new ResizeObserver(()=>fit(f)).observe(f.contentDocument.body)}catch(e){}});
+        f.src=BASE+"?embed="+k+"&lang="+(en()?"en":"ja")+"&t="+Date.now();f.addEventListener("load",()=>{fit(f);try{new ResizeObserver(()=>fit(f)).observe(f.contentDocument.body)}catch(e){}});
         frames[k]=f;box.appendChild(f)}
       else fit(frames[k]);
       window.scrollTo(0,0);
