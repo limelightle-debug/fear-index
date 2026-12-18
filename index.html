@@ -697,6 +697,7 @@ const APPS=[
   ["mri","Market Risk Index","VIX・SKEW・CAPE から天井と底を推定する MRI と、そのシグナル",`${BASE}/mri-app/`,"icons/app-mri.png"],
   ["vix","VIX Events","VIX イベントの記録と周期",`${BASE}/mri-app/vix/`,"icons/app-vix.png"],
   ["tqqq","TQQQ","TQQQ の価格、高値からの下落、年次の成績",`${BASE}/tqqq/`,"icons/app-tqqq.png"],
+  ["soxl","SOXL","SOXL の価格、月次騰落率の分布とケリー基準、半導体ヒートマップ",`${BASE}/tqqq/soxl/`,"icons/app-soxl.png"],
   ["mind","Mind","毎朝の局面と、今大切な言葉、陥りやすいバイアス",`${BASE}/mind/`,"icons/app-mind.png"],
   ["money","Money","金利・量・ものさし。自然利子率Now と、軸からの距離",`${BASE}/money/`,"icons/app-money.png"]];
 // the books in the order of the institute's book map, each linking to its Amazon page
@@ -780,7 +781,7 @@ function renderNDX(){
   const arr=Object.entries(d1).filter(([,v])=>v!=null).sort((a,b)=>b[1]-a[1]);
   const upN=arr.filter(([,v])=>v>0).length,dnN=arr.filter(([,v])=>v<0).length,flat=arr.length-upN-dnN;
   const li=([t,v])=>`<li><b>${t}</b><span class="${v>=0?"up":"dn"}">${v>=0?"+":"−"}${Math.abs(v).toFixed(2)}%</span></li>`;
-  $("p-ndx").innerHTML=`<div class="ph"><h2>Nasdaq 100</h2><a class="more" href="${APPS[3][3]}">Nasdaq 100 アプリで詳しく ›</a></div>
+  $("p-ndx").innerHTML=`<div class="ph"><h2>Nasdaq 100</h2><a class="more" href="${BASE}/tqqq/ndx/">Nasdaq 100 アプリで詳しく ›</a></div>
     <div class="kv" style="grid-template-columns:1.4fr 1fr"><div><span>指数 ${ix.time||""}</span><b>${ix.price!=null?ix.price.toLocaleString("en-US",{maximumFractionDigits:2}):"–"}</b><small class="${ch>=0?"up":"dn"}">${ch!=null?pc(ch,2):""}</small></div>
       <div><span>上昇 / 下落</span><b><em class="up">${upN}</em><em class="sl"> / </em><em class="dn">${dnN}</em></b><small>横ばい ${flat}</small></div></div>
     <div class="bar2"><i style="width:${upN/arr.length*100}%;background:var(--up)"></i><i style="width:${flat/arr.length*100}%;background:var(--muted)"></i><i style="width:${dnN/arr.length*100}%;background:var(--dn)"></i></div>
