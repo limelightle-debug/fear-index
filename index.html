@@ -11,7 +11,8 @@ if(EMBED){document.documentElement.classList.add("embed");
 </script>
 <script>
 // 過去号 (?issue=<id>): the issue as it went out, kept in the fear-archive repository (served beside the paper at
-// ../fear-archive/, half a year of issues). <id>.json holds every data file the paper read then; the
+// ../fear-archive/, half a year of issues) as a picture only. While the picture is taken (?shot=1, in the archive
+// workflow) <id>.json holds every data file the paper read then; it is deleted once the picture exists. In that run the
 // page's fetch() is answered from it (long histories keep their last rows there, the older rows come from the current
 // file), and the clock stands at the issue's time, so the edition, the dates and the panels read as they did
 const ISSUE=EMBED?"":(location.search.match(/[?&]issue=([\w-]+)/)||[])[1]||"";
@@ -22,7 +23,7 @@ if(ISSUE&&!/[?&]shot=1/.test(location.search)){try{const x=new XMLHttpRequest();
   if(x.status===200)AIMG=(JSON.parse(x.responseText).issues||[]).find(r=>r.id===ISSUE&&r.img)||null}catch(e){}
   if(AIMG)document.documentElement.classList.add("aimg")}
 if(ISSUE){document.documentElement.classList.add("archive");
-  try{const x=new XMLHttpRequest();x.open("GET",ARCD+ISSUE+".json?ts="+Date.now(),false);x.send();if(x.status===200)ARCH=JSON.parse(x.responseText)}catch(e){}
+  if(!AIMG)try{const x=new XMLHttpRequest();x.open("GET",ARCD+ISSUE+".json?ts="+Date.now(),false);x.send();if(x.status===200)ARCH=JSON.parse(x.responseText)}catch(e){}
   if(ARCH&&ARCH.files){
     const T=+new Date(ARCH.at),RD=Date;
     window.Date=class extends RD{constructor(...a){super(...(a.length?a:[T]))}static now(){return T}};
@@ -894,7 +895,7 @@ const aimgHTML=r=>{const src=ARCD+r.img,c=ACUT[r.id];
   const pc=(y0,y1)=>`<div style="aspect-ratio:${r.w}/${y1-y0};overflow:hidden"><img src="${src}" alt="過去号" width="${r.w}" height="${r.hgt}" style="display:block;width:100%;max-width:none;height:auto;margin:${(-y0/r.w*100).toFixed(4)}% 0 0"></div>`;
   return pc(0,c[0])+pc(c[1],r.hgt)};
 if(AIMG){const im=document.createElement("div");im.className="aimgv";im.innerHTML=aimgHTML(AIMG);document.querySelector(".top").after(im)}
-if(ISSUE)$("abar").innerHTML=ARCH?`<a href="./?tab=arch">← 過去号一覧</a><span>過去号　${atLab(ARCH.at)}　${EDL[ARCH.ed]||""}</span>`:`<a href="./?tab=arch">← 過去号一覧</a><span>この号は見つかりませんでした（保管は半年）</span>`;
+if(ISSUE){const R=AIMG||ARCH;$("abar").innerHTML=R?`<a href="./?tab=arch">← 過去号一覧</a><span>過去号　${atLab(R.at)}　${EDL[R.ed]||""}</span>`:`<a href="./?tab=arch">← 過去号一覧</a><span>この号は見つかりませんでした（保管は半年）</span>`}
 function renderEd(){
   const d=new Date();
   if($("hed").innerHTML)return;  // the issue's own date, once the paper is in
