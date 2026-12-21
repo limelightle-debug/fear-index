@@ -1,5 +1,4 @@
-# The rates panel's own data: the Treasury curve (data/curve.json) and FedWatch (data/fedwatch.json); also the GPU
-# rental prices in data/semi/spot.csv (GetDeploying's open dataset, CC BY 4.0).
+# The rates panel's own data: the Treasury curve (data/curve.json) and FedWatch (data/fedwatch.json).
 # The MRI app's copies stopped on 2026-12-01 (the Treasury's CSV answers 404; FedWatch found no month to start from
 # in December). The app reads whichever of the two is newer, so the MRI app's take over again once they run.
 name: rates
@@ -9,7 +8,7 @@ on:
     - cron: "23 0-3 * * 6"
   push:
     branches: [main]
-    paths: [scripts/update_curve.py, scripts/update_fedwatch.py, scripts/update_gpu.py, .github/workflows/rates.yml]
+    paths: [scripts/update_curve.py, scripts/update_fedwatch.py, .github/workflows/rates.yml]
   workflow_dispatch:
 concurrency: rates
 permissions:
@@ -28,9 +27,8 @@ jobs:
           rc=0
           timeout 300 python scripts/update_curve.py || { echo "update_curve failed"; rc=1; }
           timeout 180 python scripts/update_fedwatch.py || { echo "update_fedwatch failed"; rc=1; }
-          timeout 120 python scripts/update_gpu.py || echo "update_gpu failed; trying again next time"
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
-          for f in data/curve.json data/fedwatch.json data/semi/spot.csv; do [ -f $f ] && git add $f; done
+          for f in data/curve.json data/fedwatch.json; do [ -f $f ] && git add $f; done
           if ! git diff --cached --quiet; then
             git commit -q -m "data: rates"
             for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done

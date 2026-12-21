@@ -130,7 +130,7 @@ def chart(s, out):
     fig.suptitle(f"半導体の値段：{start:%Y年%-m月}から", x=.06, ha="left", fontsize=14, color=TXT,
                  fontweight="bold", y=.965)
     fig.text(.06, .03, "出所：TrendForce（各週のスポット価格の報告の「今週」の値。取得できた週のみ点で表示。11月のNANDの日付は報告週に合わせた）\n"
-             "GetDeploying（GPU貸し出し料金の公開データ、提供会社ごとの中央値の週次中央値、CC BY 4.0。取引価格ではない）", fontsize=7.5, color=SUB)
+             "Compute Terminal（GetDeploying、提示価格の週次中央値。取引価格ではない）", fontsize=7.5, color=SUB)
     fig.savefig(out, dpi=200, bbox_inches="tight", facecolor="white")
 
 
