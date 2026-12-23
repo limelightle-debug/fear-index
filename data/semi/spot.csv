@@ -71,6 +71,7 @@ date,series,value,source
 2026-12-01,ddr4_8gb_1gx8_3200_spot,42.06,TrendForce Memory Spot Price Update (this week average)
 2026-12-08,ddr4_8gb_1gx8_3200_spot,40.8,TrendForce Memory Spot Price Update (this week average)
 2026-12-15,ddr4_8gb_1gx8_3200_spot,40.14,TrendForce Memory Spot Price Update (this week average)
+2026-12-22,ddr4_8gb_1gx8_3200_spot,38.56,TrendForce Memory Spot Price Update (this week average)
 2026-01-05,gpu_b200_usd_hr,5.42,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-01-12,gpu_b200_usd_hr,5.42,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-01-19,gpu_b200_usd_hr,5.438,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
@@ -143,7 +144,7 @@ date,series,value,source
 2026-05-11,gpu_h100_usd_hr,2.99,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-05-18,gpu_h100_usd_hr,2.99,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-05-25,gpu_h100_usd_hr,2.97,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
-2026-06-01,gpu_h100_usd_hr,3.0,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
+2026-06-01,gpu_h100_usd_hr,3,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-06-08,gpu_h100_usd_hr,2.995,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-06-15,gpu_h100_usd_hr,2.99,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-06-22,gpu_h100_usd_hr,2.995,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
@@ -172,7 +173,7 @@ date,series,value,source
 2026-11-30,gpu_h100_usd_hr,3.77,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-12-07,gpu_h100_usd_hr,3.72,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-12-14,gpu_h100_usd_hr,3.67,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
-2026-12-21,gpu_h100_usd_hr,3.769,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
+2026-12-21,gpu_h100_usd_hr,3.99,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-01-05,gpu_h200_usd_hr,3.495,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-01-12,gpu_h200_usd_hr,3.495,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-01-19,gpu_h200_usd_hr,3.495,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
@@ -195,13 +196,13 @@ date,series,value,source
 2026-05-18,gpu_h200_usd_hr,3.79,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-05-25,gpu_h200_usd_hr,3.975,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-06-01,gpu_h200_usd_hr,4.004,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
-2026-06-08,gpu_h200_usd_hr,4.0,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
+2026-06-08,gpu_h200_usd_hr,4,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-06-15,gpu_h200_usd_hr,4.29,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-06-22,gpu_h200_usd_hr,4.29,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-06-29,gpu_h200_usd_hr,4.29,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-07-06,gpu_h200_usd_hr,4.29,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-07-13,gpu_h200_usd_hr,4.11,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
-2026-07-20,gpu_h200_usd_hr,4.0,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
+2026-07-20,gpu_h200_usd_hr,4,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-07-27,gpu_h200_usd_hr,4.29,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-08-03,gpu_h200_usd_hr,4.29,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-08-10,gpu_h200_usd_hr,4.47,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
@@ -214,16 +215,16 @@ date,series,value,source
 2026-09-28,gpu_h200_usd_hr,4.5,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-10-05,gpu_h200_usd_hr,4.629,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-10-12,gpu_h200_usd_hr,4.875,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
-2026-10-19,gpu_h200_usd_hr,5.0,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
+2026-10-19,gpu_h200_usd_hr,5,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-10-26,gpu_h200_usd_hr,4.875,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
-2026-11-02,gpu_h200_usd_hr,5.0,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
-2026-11-09,gpu_h200_usd_hr,5.0,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
+2026-11-02,gpu_h200_usd_hr,5,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
+2026-11-09,gpu_h200_usd_hr,5,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-11-16,gpu_h200_usd_hr,4.9,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-11-23,gpu_h200_usd_hr,4.875,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-11-30,gpu_h200_usd_hr,4.674,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-12-07,gpu_h200_usd_hr,4.59,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-12-14,gpu_h200_usd_hr,4.77,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
-2026-12-21,gpu_h200_usd_hr,4.592,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
+2026-12-21,gpu_h200_usd_hr,4.591,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2024-01-08,nand_512gb_tlc_wafer_spot,3.117,TrendForce Memory Spot Price Update (this week average)
 2024-01-15,nand_512gb_tlc_wafer_spot,3.188,TrendForce Memory Spot Price Update (this week average)
 2024-01-29,nand_512gb_tlc_wafer_spot,3.437,TrendForce Memory Spot Price Update (this week average)
@@ -315,3 +316,4 @@ date,series,value,source
 2026-11-30,nand_512gb_tlc_wafer_spot,12.659,TrendForce Memory Spot Price Update (this week average)
 2026-12-07,nand_512gb_tlc_wafer_spot,10.069,TrendForce Memory Spot Price Update (this week average)
 2026-12-14,nand_512gb_tlc_wafer_spot,9.375,TrendForce Memory Spot Price Update (this week average)
+2026-12-21,nand_512gb_tlc_wafer_spot,9.236,TrendForce Memory Spot Price Update (this week average)
