@@ -679,7 +679,7 @@ html.embed .top,html.embed .foot,html.embed body::before{display:none}html.embed
 <script src="../mind/engine.js"></script>
 <script src="../mind/words.js"></script>
 <script>
-const APP_VER="fi-v257";
+const APP_VER="fi-v273";
 const $=id=>document.getElementById(id);
 // the paper is Japanese only (its English edition was retired); the アプリ / 書籍 tabs shown inside another app keep that app's language (?lang=)
 const LANG=EMBED&&(location.search.match(/[?&]lang=(ja|en)\b/)||[])[1]||"ja";
@@ -728,9 +728,9 @@ function signals(D,lastN){
   const latch=(key,lvl,reset)=>{const E=[];let cur=null;R.forEach((r,i)=>{if(cur&&reset(r)){cur.off=r[0];cur=null}const l=Math.max(lvl(r),CERT[key+r[0]]||0);
     if(l>(cur?cur.lv:0)){if(!cur){cur={on:r[0],lv:0,off:null};E.push(cur)}cur.lv=l}});return E};
   const up=(v,a)=>v>=a[2]?3:v>=a[1]?2:v>=a[0]?1:0,dn=(v,a)=>v<=a[2]?3:v<=a[1]?2:v<=a[0]?1:0;
-  return[["tbub","テクニカルバブル","sell","CAPE 単独",latch("tbub",r=>up(r[6],[.841345,.97725,.99865]),r=>r[6]<=.5)],
-    ["sell","SELL","sell","MRI",latch("sell",r=>up(r[7],[.8,.85,.9]),r=>r[7]<=.5)],
-    ["buy","BUY","buy","MRI",latch("buy",r=>dn(r[7],[.08,.06,.04]),r=>r[7]>=.5)]].map(([k,name,side,basis,E])=>{
+  return[["tbub","テクニカルバブル","sell","CAPE 単独",latch("tbub",r=>up(r[6],[.841345,.97725,.99865]),r=>r[6]<=.6)],
+    ["sell","SELL","sell","MRI",latch("sell",r=>up(r[7],[.8,.85,.9]),r=>r[7]<=.6)],
+    ["buy","BUY","buy","MRI",latch("buy",r=>dn(r[7],[.08,.06,.04]),r=>r[7]>=.4)]].map(([k,name,side,basis,E])=>{
       const e=E[E.length-1],on=!!(e&&e.off==null);return{k,name,side,basis,lv:on?e.lv:0,on,since:on?e.on:null,reset:e&&!on?e.off:null}});
 }
 
