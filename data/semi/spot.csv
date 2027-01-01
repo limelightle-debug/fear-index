@@ -72,6 +72,7 @@ date,series,value,source
 2026-12-08,ddr4_8gb_1gx8_3200_spot,40.8,TrendForce Memory Spot Price Update (this week average)
 2026-12-15,ddr4_8gb_1gx8_3200_spot,40.14,TrendForce Memory Spot Price Update (this week average)
 2026-12-22,ddr4_8gb_1gx8_3200_spot,38.56,TrendForce Memory Spot Price Update (this week average)
+2026-12-29,ddr4_8gb_1gx8_3200_spot,37.4,"TrendForce DRAM spot price (daily session average, 2026-12-31; no weekly update this week)"
 2026-01-05,gpu_b200_usd_hr,5.42,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-01-12,gpu_b200_usd_hr,5.42,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
 2026-01-19,gpu_b200_usd_hr,5.438,"GetDeploying GPU rental price history (weekly provider median, on-demand), CC BY 4.0"
